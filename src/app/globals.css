@@ -1,0 +1,252 @@
+@import "tailwindcss";
+
+/* ─── Design Tokens ───────────────────────────────────────────────────── */
+:root {
+  --background: #ffffff;
+  --foreground: #202a35;
+
+  --navy: #244a67;
+  --deep-navy: #17354c;
+
+  --steel: #60798b;
+  --muted: #78848d;
+
+  --bronze: #a77b43;
+
+  --surface: #f5f7f8;
+  --surface-blue: #edf2f5;
+
+  --border: #e3e8ec;
+  --grid: #e9eef1;
+}
+
+/* ─── Tailwind Theme Bridge ───────────────────────────────────────────── */
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-navy: var(--navy);
+  --color-deep-navy: var(--deep-navy);
+  --color-steel: var(--steel);
+  --color-muted: var(--muted);
+  --color-bronze: var(--bronze);
+  --color-surface: var(--surface);
+  --color-surface-blue: var(--surface-blue);
+  --color-border: var(--border);
+  --color-grid: var(--grid);
+
+  --font-sans: var(--font-inter);
+  --font-serif: var(--font-baskerville);
+  --font-mono: var(--font-plex-mono);
+}
+
+/* ─── Base ────────────────────────────────────────────────────────────── */
+@layer base {
+  * {
+    box-sizing: border-box;
+    border-color: var(--border);
+    margin: 0;
+    padding: 0;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  body {
+    background-color: var(--background);
+    color: var(--foreground);
+    font-family: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+    font-size: 1rem;
+    line-height: 1.72;
+    overflow-x: hidden;
+  }
+
+  h1, h2, h3, h4, h5 {
+    font-family: var(--font-baskerville), Georgia, "Times New Roman", serif;
+    color: var(--deep-navy);
+    font-weight: 700;
+    line-height: 1.1;
+    letter-spacing: -0.025em;
+  }
+
+  ::selection {
+    background-color: var(--surface-blue);
+    color: var(--deep-navy);
+  }
+
+  a:focus-visible,
+  button:focus-visible,
+  input:focus-visible,
+  select:focus-visible,
+  textarea:focus-visible,
+  [tabindex]:focus-visible {
+    outline: 2px solid var(--navy);
+    outline-offset: 2px;
+  }
+}
+
+/* ─── Layout Utilities ────────────────────────────────────────────────── */
+@layer components {
+
+  /* Full-width shell with fluid gutters — NO max-width */
+  .page-shell {
+    width: 100%;
+    padding-inline: clamp(20px, 4.5vw, 88px);
+  }
+
+  .section-shell {
+    width: 100%;
+    padding-inline: clamp(20px, 4.5vw, 88px);
+  }
+
+  /* ─── Typography Scale ──────────────────────────────────────────────── */
+  .hero-title {
+    font-family: var(--font-baskerville), Georgia, serif;
+    font-size: clamp(44px, 6.5vw, 108px);
+    line-height: 0.98;
+    letter-spacing: -0.045em;
+    color: var(--deep-navy);
+    font-weight: 700;
+  }
+
+  .section-heading {
+    font-family: var(--font-baskerville), Georgia, serif;
+    font-size: clamp(32px, 3.8vw, 60px);
+    line-height: 1.08;
+    letter-spacing: -0.03em;
+    color: var(--deep-navy);
+    font-weight: 700;
+  }
+
+  .section-subheading {
+    font-family: var(--font-baskerville), Georgia, serif;
+    font-size: clamp(22px, 2.2vw, 36px);
+    line-height: 1.18;
+    letter-spacing: -0.02em;
+    color: var(--deep-navy);
+    font-weight: 700;
+  }
+
+  /* ─── Eyebrow / Label ───────────────────────────────────────────────── */
+  .eyebrow {
+    font-family: var(--font-plex-mono), "IBM Plex Mono", monospace;
+    font-size: 0.7rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--steel);
+    font-weight: 400;
+  }
+
+  .eyebrow-bronze {
+    font-family: var(--font-plex-mono), "IBM Plex Mono", monospace;
+    font-size: 0.7rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--bronze);
+    font-weight: 400;
+  }
+
+  /* ─── Mono annotation ───────────────────────────────────────────────── */
+  .mono-annotation {
+    font-family: var(--font-plex-mono), "IBM Plex Mono", monospace;
+    font-size: 0.72rem;
+    color: var(--navy);
+    opacity: 0.22;
+    letter-spacing: 0.04em;
+    pointer-events: none;
+    user-select: none;
+  }
+
+  /* ─── CTA Styles ────────────────────────────────────────────────────── */
+  .cta-primary {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    background-color: var(--navy);
+    color: #ffffff;
+    font-size: 0.9rem;
+    font-weight: 500;
+    padding: 0.75rem 1.75rem;
+    letter-spacing: 0.01em;
+    transition: background-color 0.2s ease;
+    text-decoration: none;
+    white-space: nowrap;
+  }
+
+  .cta-primary:hover {
+    background-color: var(--deep-navy);
+  }
+
+  .cta-text {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    color: var(--navy);
+    font-size: 0.9rem;
+    font-weight: 500;
+    text-decoration: none;
+    transition: gap 0.2s ease;
+  }
+
+  .cta-text:hover {
+    gap: 0.65rem;
+  }
+
+  .cta-muted {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    color: var(--steel);
+    font-size: 0.875rem;
+    font-weight: 400;
+    text-decoration: none;
+    transition: color 0.2s ease;
+  }
+
+  .cta-muted:hover {
+    color: var(--navy);
+  }
+
+  /* ─── Inline link ───────────────────────────────────────────────────── */
+  .link-inline {
+    color: var(--navy);
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 3px;
+    transition: color 0.15s ease;
+  }
+
+  .link-inline:hover {
+    color: var(--deep-navy);
+  }
+
+  /* ─── Section divider ───────────────────────────────────────────────── */
+  .section-rule {
+    width: 100%;
+    height: 1px;
+    background-color: var(--border);
+  }
+
+  /* ─── Publication entry ─────────────────────────────────────────────── */
+  .pub-status-published {
+    color: var(--navy);
+  }
+
+  .pub-status-pending {
+    color: var(--bronze);
+  }
+
+  /* ─── Dark section (contact) ────────────────────────────────────────── */
+  .dark-section {
+    background-color: var(--deep-navy);
+    color: #e8edf2;
+  }
+
+  .dark-section h2,
+  .dark-section h3,
+  .dark-section h4 {
+    color: #f0f4f8;
+  }
+}
