@@ -8,7 +8,7 @@ export const researchAreas: ResearchArea[] = [
     summary:
       "Structural and behavioural analysis of real-world social networks, including influential node detection and community-aware methods.",
     description:
-      "This area covers structural and behavioural analysis of dynamic real-world social networks. Dr. Dutta's work includes influential node detection for real-world applications, community detection, and complex-network modelling of social systems. Her doctoral thesis, "Influence Aware Analysis of Dynamic Real-World Social Networks: From Behavioural Modelling to Large Scale Group Decision Making", is grounded in this area.",
+      "This area covers structural and behavioural analysis of dynamic real-world social networks. Dr. Dutta's work includes influential node detection for real-world applications, community detection, and complex-network modelling of social systems. Her doctoral thesis, 'Influence Aware Analysis of Dynamic Real-World Social Networks: From Behavioural Modelling to Large Scale Group Decision Making', is grounded in this area.",
     icon: "network",
   },
   {
