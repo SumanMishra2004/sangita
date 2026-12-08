@@ -1,8 +1,7 @@
 "use client";
 
 import { useMemo, useState } from "react";
-import { publications } from "@/data/publications";
-import { publicationYears } from "@/data/publications";
+import { publications, publicationYears } from "@/data/publications";
 import { PublicationItem } from "./PublicationItem";
 import type { PublicationType, PublicationStatus } from "@/types";
 
@@ -24,10 +23,25 @@ const initialFilters: FilterState = {
   sort: "newest",
 };
 
+const SECTIONS: { type: PublicationType; heading: string }[] = [
+  { type: "journal",    heading: "Journal Articles" },
+  { type: "conference", heading: "Conference Proceedings" },
+  { type: "chapter",   heading: "Books & Chapters" },
+];
+
+const selectClass =
+  "h-9 w-full border border-border bg-white pl-3 pr-8 text-[0.85rem] text-foreground appearance-none focus:outline-2 focus:outline-navy";
+
 export function PublicationList() {
   const [filters, setFilters] = useState<FilterState>(initialFilters);
   const patch = (p: Partial<FilterState>) =>
     setFilters((f) => ({ ...f, ...p }));
+
+  const isFiltering =
+    Boolean(filters.query) ||
+    Boolean(filters.type) ||
+    Boolean(filters.year) ||
+    Boolean(filters.status);
 
   const filtered = useMemo(() => {
     const q = filters.query.trim().toLowerCase();
@@ -50,32 +64,21 @@ export function PublicationList() {
     return list;
   }, [filters]);
 
-  const hasActive =
-    Boolean(filters.query) ||
-    Boolean(filters.type) ||
-    Boolean(filters.year) ||
-    Boolean(filters.status);
-
-  const selectClass =
-    "h-9 w-full border border-border bg-white pl-3 pr-8 text-[0.85rem] text-foreground appearance-none focus:outline-2 focus:outline-navy";
-
   return (
     <div>
-      {/* Toolbar */}
+      {/* ── Toolbar ── */}
       <div className="flex flex-col gap-4 border-b border-grid pb-6 lg:flex-row lg:items-center lg:justify-between">
-        {/* Search */}
         <div className="relative w-full lg:max-w-sm">
           <input
             type="search"
             value={filters.query}
             onChange={(e) => patch({ query: e.target.value })}
-            placeholder="Search by title or author…"
+            placeholder="Search by title, author or venue…"
             aria-label="Search publications"
             className="h-9 w-full border border-border bg-white pl-4 pr-4 text-[0.85rem] text-foreground placeholder:text-muted focus:outline-2 focus:outline-navy"
           />
         </div>
 
-        {/* Filters */}
         <div className="flex flex-wrap gap-3">
           <div className="relative min-w-[9.5rem]">
             <label htmlFor="filter-type" className="sr-only">Type</label>
@@ -88,9 +91,10 @@ export function PublicationList() {
               <option value="">All types</option>
               <option value="journal">Journal articles</option>
               <option value="conference">Conference papers</option>
-              <option value="chapter">Books & chapters</option>
+              <option value="chapter">Books &amp; chapters</option>
             </select>
           </div>
+
           <div className="relative min-w-[7rem]">
             <label htmlFor="filter-year" className="sr-only">Year</label>
             <select
@@ -107,6 +111,7 @@ export function PublicationList() {
               ))}
             </select>
           </div>
+
           <div className="relative min-w-[12rem]">
             <label htmlFor="filter-status" className="sr-only">Status</label>
             <select
@@ -123,6 +128,7 @@ export function PublicationList() {
               <option value="communicated">Communicated</option>
             </select>
           </div>
+
           <div className="relative min-w-[9.5rem]">
             <label htmlFor="filter-sort" className="sr-only">Sort</label>
             <select
@@ -138,13 +144,22 @@ export function PublicationList() {
         </div>
       </div>
 
-      {/* Count + clear */}
-      <div className="flex items-center justify-between py-3 text-[0.82rem] text-muted" role="status">
+      {/* ── Count + clear ── */}
+      <div
+        className="flex items-center justify-between py-3 text-[0.82rem] text-muted"
+        role="status"
+      >
         <p>
-          Showing <strong className="text-deep-navy">{filtered.length}</strong> of{" "}
-          {publications.length} works
+          {isFiltering ? (
+            <>
+              Showing <strong className="text-deep-navy">{filtered.length}</strong> of{" "}
+              {publications.length} works
+            </>
+          ) : (
+            <span>{publications.length} works across {SECTIONS.length} categories</span>
+          )}
         </p>
-        {hasActive && (
+        {isFiltering && (
           <button
             type="button"
             onClick={() => setFilters(initialFilters)}
@@ -155,18 +170,53 @@ export function PublicationList() {
         )}
       </div>
 
-      {filtered.length === 0 ? (
-        <p className="border-t border-grid py-12 text-center text-[0.9rem] text-muted">
-          No publications match the current search or filters.
-        </p>
+      {/* ── Content ── */}
+      {isFiltering ? (
+        /* Flat filtered list */
+        filtered.length === 0 ? (
+          <p className="border-t border-grid py-12 text-center text-[0.9rem] text-muted">
+            No publications match the current search or filters.
+          </p>
+        ) : (
+          <ol className="divide-y divide-grid border-t border-grid">
+            {filtered.map((p, i) => (
+              <li key={p.id}>
+                <PublicationItem publication={p} number={i + 1} />
+              </li>
+            ))}
+          </ol>
+        )
       ) : (
-        <ol className="divide-y divide-grid border-t border-grid">
-          {filtered.map((p, i) => (
-            <li key={p.id}>
-              <PublicationItem publication={p} number={i + 1} />
-            </li>
-          ))}
-        </ol>
+        /* Grouped by type, CV-style */
+        <div className="space-y-14 mt-4">
+          {SECTIONS.map(({ type, heading }) => {
+            const items = publications.filter((p) => p.type === type);
+            if (items.length === 0) return null;
+            return (
+              <section key={type} aria-labelledby={`section-${type}`}>
+                <h2
+                  id={`section-${type}`}
+                  className="mb-6 border-b border-grid pb-3 font-serif text-[1.35rem] font-bold text-deep-navy"
+                >
+                  {heading}
+                  <span
+                    style={{ fontFamily: "var(--font-plex-mono)" }}
+                    className="ml-3 text-[0.7rem] font-normal uppercase tracking-[0.14em] text-bronze opacity-80 align-middle"
+                  >
+                    {items.length}
+                  </span>
+                </h2>
+                <ol className="divide-y divide-grid border-t border-grid">
+                  {items.map((p, i) => (
+                    <li key={p.id}>
+                      <PublicationItem publication={p} number={i + 1} />
+                    </li>
+                  ))}
+                </ol>
+              </section>
+            );
+          })}
+        </div>
       )}
     </div>
   );

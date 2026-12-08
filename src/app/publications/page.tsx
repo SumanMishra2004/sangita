@@ -24,16 +24,14 @@ export default function PublicationsPage() {
       <div className="w-full">
         <div className="page-shell py-10 lg:py-14">
           {/* Stats strip */}
-          <div className="mb-10 grid grid-cols-3 gap-px bg-grid border border-border">
+          <div className="mb-12 grid grid-cols-3 gap-px border border-border bg-grid">
             {[
               { n: journal.length, label: "Journal Articles" },
               { n: conference.length, label: "Conference Proceedings" },
               { n: chapter.length, label: "Books & Chapters" },
             ].map(({ n, label }) => (
               <div key={label} className="bg-white px-6 py-5">
-                <p
-                  className="font-serif text-[2rem] font-bold text-deep-navy leading-none"
-                >
+                <p className="font-serif text-[2rem] font-bold text-deep-navy leading-none">
                   {n}
                 </p>
                 <p

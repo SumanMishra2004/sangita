@@ -11,8 +11,8 @@ export const siteConfig = {
   phone: "+918609564408",
   phoneDisplay: "+91 86095 64408",
   linkedin: {
-    label: "Sangita Dutta",
-    url: "https://www.linkedin.com/in/sangita-dutta",
+    label: "Dr. Sangita Dutta",
+    url: "https://www.linkedin.com/in/dr-sangita-dutta-509b201a4/",
   },
   institution: {
     name: "University of Engineering & Management, Kolkata",
@@ -26,7 +26,6 @@ export const siteConfig = {
 export const navLinks = [
   { href: "/", label: "Home" },
   { href: "/about", label: "About" },
-  { href: "/research", label: "Research" },
   { href: "/publications", label: "Publications" },
   { href: "/teaching", label: "Teaching" },
   { href: "/projects", label: "Projects" },

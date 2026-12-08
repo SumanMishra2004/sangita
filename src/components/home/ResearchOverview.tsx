@@ -47,10 +47,10 @@ export function ResearchOverview() {
                 across healthcare, vision, and language tasks.
               </p>
               <Link
-                href="/research"
+                href="/publications"
                 className="mt-5 inline-flex items-center gap-1.5 text-sm font-medium text-primary underline-offset-4 hover:underline"
               >
-                Research areas and details
+                Research areas and publications
                 <ArrowRight className="size-4" />
               </Link>
             </div>

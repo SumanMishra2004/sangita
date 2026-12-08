@@ -1,4 +1,3 @@
-import Link from "next/link";
 import {
   Network,
   Share2,
@@ -42,10 +41,7 @@ export function ResearchAreas({ compact = false }: { compact?: boolean }) {
             const Icon = iconMap[area.icon] ?? Network;
             return (
               <li key={area.slug} className="bg-surface">
-                <Link
-                  href={`/research/${area.slug}`}
-                  className="group flex h-full flex-col gap-3 px-6 py-7 transition-colors hover:bg-muted-background focus-visible:bg-muted-background"
-                >
+                <div className="flex h-full flex-col gap-3 px-6 py-7">
                   <span className="text-xs font-medium tracking-wider text-accent">
                     {String(i + 1).padStart(2, "0")}
                   </span>
@@ -54,7 +50,7 @@ export function ResearchAreas({ compact = false }: { compact?: boolean }) {
                     className="size-6 text-primary"
                     strokeWidth={1.5}
                   />
-                  <h3 className="font-sans text-[0.95rem] font-semibold text-primary-dark group-hover:text-primary">
+                  <h3 className="font-sans text-[0.95rem] font-semibold text-primary-dark">
                     {area.title}
                   </h3>
                   <p
@@ -65,7 +61,7 @@ export function ResearchAreas({ compact = false }: { compact?: boolean }) {
                   >
                     {area.summary}
                   </p>
-                </Link>
+                </div>
               </li>
             );
           })}

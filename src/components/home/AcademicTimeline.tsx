@@ -3,14 +3,21 @@
 import { motion, useInView } from "framer-motion";
 import { useRef } from "react";
 import { academicTimeline } from "@/data/education";
+import { CircuitTall } from "@/components/scientific/CircuitDiagram";
+import { MathScatterTall } from "@/components/scientific/MathAnnotations";
 
 export function AcademicTimeline() {
   const ref = useRef<HTMLElement>(null);
   const inView = useInView(ref, { once: true, margin: "-60px" });
 
   return (
-    <section ref={ref} className="w-full border-b border-border py-24 lg:py-32">
-      <div className="page-shell">
+    <section ref={ref} className="relative w-full border-b border-border py-24 lg:py-32 overflow-hidden">
+      {/* Background decorations */}
+      <div className="pointer-events-none absolute inset-0 z-0">
+        <MathScatterTall className="absolute right-0 top-0 h-full w-64 opacity-80" />
+        <CircuitTall className="absolute left-0 top-0 h-full w-40 opacity-80" />
+      </div>
+      <div className="page-shell relative z-10">
         <motion.p
           className="eyebrow-bronze mb-4"
           initial={{ opacity: 0 }}

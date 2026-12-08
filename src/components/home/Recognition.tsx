@@ -4,15 +4,21 @@ import { motion, useInView } from "framer-motion";
 import { useRef } from "react";
 import { awards } from "@/data/achievements";
 import { responsibilities } from "@/data/responsibilities";
-import { CircuitDiagram } from "@/components/scientific/CircuitDiagram";
+import { CircuitDiagram, CircuitWide } from "@/components/scientific/CircuitDiagram";
+import { MathCornerAccent } from "@/components/scientific/MathAnnotations";
 
 export function Recognition() {
   const ref = useRef<HTMLElement>(null);
   const inView = useInView(ref, { once: true, margin: "-60px" });
 
   return (
-    <section ref={ref} className="w-full border-b border-border py-24 lg:py-32">
-      <div className="page-shell">
+    <section ref={ref} className="relative w-full border-b border-border py-24 lg:py-32 overflow-hidden">
+      {/* Background decorations */}
+      <div className="pointer-events-none absolute inset-0 z-0">
+        <CircuitWide className="absolute top-0 left-0 h-1/2 w-full opacity-70" />
+        <MathCornerAccent className="absolute bottom-0 left-0 h-48 w-72" />
+      </div>
+      <div className="page-shell relative z-10">
         <motion.p
           className="eyebrow-bronze mb-4"
           initial={{ opacity: 0 }}

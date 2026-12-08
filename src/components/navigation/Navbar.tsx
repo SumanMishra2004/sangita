@@ -21,7 +21,7 @@ export function Navbar() {
         >
           <span
             style={{ fontFamily: "var(--font-baskerville)", letterSpacing: "-0.02em" }}
-            className="text-[1.1rem] font-bold text-deep-navy leading-tight"
+            className="text-[0.95rem] font-bold text-deep-navy leading-tight whitespace-nowrap sm:text-[1.1rem]"
           >
             Dr. Sangita Dutta
           </span>

@@ -5,6 +5,8 @@ import { ArrowRight } from "lucide-react";
 import { motion, useInView } from "framer-motion";
 import { useRef } from "react";
 import { uemCourses, iiestTACourses } from "@/data/teaching";
+import { CircuitWide } from "@/components/scientific/CircuitDiagram";
+import { MathCornerAccent } from "@/components/scientific/MathAnnotations";
 
 export function TeachingSnapshot() {
   const ref = useRef<HTMLElement>(null);
@@ -16,8 +18,13 @@ export function TeachingSnapshot() {
   const uniqueIIEST = [...new Set(iiestAll)];
 
   return (
-    <section ref={ref} className="w-full border-b border-border bg-surface py-24 lg:py-32">
-      <div className="page-shell">
+    <section ref={ref} className="relative w-full border-b border-border bg-surface py-24 lg:py-32 overflow-hidden">
+      {/* Background decorations */}
+      <div className="pointer-events-none absolute inset-0 z-0">
+        <CircuitWide className="absolute top-0 left-0 h-1/2 w-full" />
+        <MathCornerAccent className="absolute bottom-0 right-0 h-48 w-72" />
+      </div>
+      <div className="page-shell relative z-10">
         <motion.p
           className="eyebrow-bronze mb-4"
           initial={{ opacity: 0 }}

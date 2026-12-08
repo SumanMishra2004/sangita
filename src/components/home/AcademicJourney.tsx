@@ -12,7 +12,7 @@ export function AcademicJourney() {
           <SectionHeading
             eyebrow="Academic Journey"
             title="Education & milestones"
-            description="A decade of academic formation at IIEST Shibpur and West Bengal University of Technology."
+            description="A decade of academic formation at IIEST Shibpur and MAKAUT."
           />
           <Link
             href="/about"

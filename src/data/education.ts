@@ -19,7 +19,7 @@ export const education: EducationEntry[] = [
   {
     period: "2012–2016",
     degree: "B.Tech. Computer Science",
-    institution: "West Bengal University of Technology",
+    institution: "Maulana Abul Kalam Azad University of Technology (MAKAUT)",
     detail: "GPA: 8.23",
   },
 ];
@@ -41,13 +41,13 @@ export const academicTimeline: TimelineEvent[] = [
   {
     period: "2012–2016",
     title: "B.Tech. Computer Science",
-    place: "West Bengal University of Technology",
+    place: "Maulana Abul Kalam Azad University of Technology (MAKAUT)",
   },
 ];
 
 export const academicHighlights = [
   { value: "Ph.D.", label: "IIEST Shibpur" },
-  { value: "M.Tech.", label: "Computer Science" },
-  { value: "B.Tech.", label: "Computer Science" },
+  { value: "M.Tech.", label: "IIEST Shibpur" },
+  { value: "B.Tech.", label: "MAKAUT" },
   { value: "594", label: "GATE Score (2017)" },
 ] as const;

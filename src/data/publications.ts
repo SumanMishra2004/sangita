@@ -9,7 +9,6 @@ export const publications: Publication[] = [
   // ── Journal Articles (9) ─────────────────────────────────────────────
   {
     id: "j1",
-    href: "/publications/j1",
     title:
       "Traffic congestion management using attention based federated hybrid deep learning model in vehicle-to-everything (V2X) systems",
     authors: "A. Nandi, S. Banerjee, A. K. Das, et al.",
@@ -23,7 +22,6 @@ export const publications: Publication[] = [
   },
   {
     id: "j2",
-    href: "/publications/j2",
     title: "Opinion dynamics based on cognitive biases in social networks",
     authors: "S. Dutta, S. Das, and S. Chakraborty",
     type: "journal",
@@ -33,7 +31,6 @@ export const publications: Publication[] = [
   },
   {
     id: "j3",
-    href: "/publications/j3",
     title:
       "UniCon-LSGDM: A uniform consensus framework with community detection and weighted similarity for large-scale group decision-making",
     authors: "S. Dutta, P. Ghosh, M. Kule, and S. Chakraborty",
@@ -44,7 +41,6 @@ export const publications: Publication[] = [
   },
   {
     id: "j4",
-    href: "/publications/j4",
     title:
       "Extraction and analysis of women-centric social network measures in multilingual novels",
     authors: "S. Dutta, M. Kule, and S. Chakraborty",
@@ -55,7 +51,6 @@ export const publications: Publication[] = [
   },
   {
     id: "j5",
-    href: "/publications/j5",
     title: "Finding COVID-19 hotspots in India using complex networks",
     authors: "S. K. Mitra, S. Dutta, M. Kule, and S. Chakraborty",
     type: "journal",
@@ -65,7 +60,6 @@ export const publications: Publication[] = [
   },
   {
     id: "j6",
-    href: "/publications/j6",
     title:
       "Explainable hybrid recurrent models for stock price prediction: Integrating attention for transparency",
     authors: "A. Nandi, A. Ghosh, A. K. Das, and S. Dutta",
@@ -76,7 +70,6 @@ export const publications: Publication[] = [
   },
   {
     id: "j7",
-    href: "/publications/j7",
     title:
       "Large-scale group decision making using social network analysis: A systematic review and a critical analysis",
     authors: "S. Dutta, M. Kule, and S. Chakraborty",
@@ -87,7 +80,6 @@ export const publications: Publication[] = [
   },
   {
     id: "j8",
-    href: "/publications/j8",
     title:
       "A new approach of influential node detection in social networks for real-world applications",
     authors: "S. Dutta, S. Chakraborty",
@@ -98,7 +90,6 @@ export const publications: Publication[] = [
   },
   {
     id: "j9",
-    href: "/publications/j9",
     title:
       "A comprehensive study on the recognition and analysis of handwritten documents",
     authors: "P. K. Samanta, S. Dutta, and S. Biswas",
@@ -111,7 +102,6 @@ export const publications: Publication[] = [
   // ── Conference Proceedings (23) ───────────────────────────────────────
   {
     id: "c1",
-    href: "/publications/c1",
     title:
       "Zero-lag invisibility: A deep learning framework for instantaneous human removal in live video",
     authors: "T. Bagchi, A. Nandi, S. Dutta, A. K. Das, U. Ghosh, and A. Ghosh",
@@ -123,7 +113,6 @@ export const publications: Publication[] = [
   },
   {
     id: "c2",
-    href: "/publications/c2",
     title:
       "Integrating spatial diffusion and influence maximization for marine biodiversity monitoring",
     authors:
@@ -136,7 +125,6 @@ export const publications: Publication[] = [
   },
   {
     id: "c3",
-    href: "/publications/c3",
     title:
       "An efficient deep learning approach for real-time weapon detection in static images based on YOLOv8",
     authors: "U. Ghosh, S. Dutta, A. K. Das, and S. Mandal",
@@ -150,7 +138,6 @@ export const publications: Publication[] = [
   },
   {
     id: "c4",
-    href: "/publications/c4",
     title:
       "Capsule-driven spatial reasoning and trigonometric feature encoding for interpretable mammographic cancer diagnosis",
     authors:
@@ -163,7 +150,6 @@ export const publications: Publication[] = [
   },
   {
     id: "c5",
-    href: "/publications/c5",
     title:
       "Design and analysis of an ESP8266-based Wi-Fi deauthentication attack platform",
     authors: "R. Samanta, S. Sengupta, S. Dutta, and S. Roy",
@@ -176,7 +162,6 @@ export const publications: Publication[] = [
   },
   {
     id: "c6",
-    href: "/publications/c6",
     title:
       "Enhancing e-commerce sales prediction: Overcoming data and complexity challenges with LSTM models",
     authors: "R. Samanta, S. Sengupta, S. Dutta, and S. Roy",
@@ -191,7 +176,6 @@ export const publications: Publication[] = [
   },
   {
     id: "c7",
-    href: "/publications/c7",
     title:
       "Optimizing healthcare solutions: Exploratory data analysis and feature engineering for early detection of Alzheimer's disease using machine learning",
     authors: "F. Abrar, A. Nandi, and S. Dutta",
@@ -202,7 +186,6 @@ export const publications: Publication[] = [
   },
   {
     id: "c8",
-    href: "/publications/c8",
     title:
       "Multimodal deepfake detection: A scalable AI pipeline combining audio-visual analysis",
     authors:
@@ -215,7 +198,6 @@ export const publications: Publication[] = [
   },
   {
     id: "c9",
-    href: "/publications/c9",
     title:
       "TeaCureNet: A lightweight deep learning framework for automated tea leaf disease detection and treatment recommendation",
     authors: "T. Bose, D. Srivastava, A. Nandi, A. Ghosh, A. K. Das, and D. Sangita",
@@ -227,7 +209,6 @@ export const publications: Publication[] = [
   },
   {
     id: "c10",
-    href: "/publications/c10",
     title:
       "Decoding digital war discourse: Sentiment, propaganda, and opinion in India-Pakistan YouTube comments",
     authors:
@@ -240,7 +221,6 @@ export const publications: Publication[] = [
   },
   {
     id: "c11",
-    href: "/publications/c11",
     title:
       "Tracking the tides of toxicity: Temporal shifts in public emotion and discourse during the COVID-19 crisis",
     authors: "U. Ghosh, D. Sangita, M. Indrajit, A. Nandi, and A. K. Das",
@@ -252,7 +232,6 @@ export const publications: Publication[] = [
   },
   {
     id: "c12",
-    href: "/publications/c12",
     title:
       "Combating cognitive decline in type 2 diabetes: A predictive framework using SAMME-based ensembles and explainable AI",
     authors: "A. Nandi, I. Agarwal, K. Bhardwaj, D. Sangita, N. Kundu, and D. Basu",
@@ -264,7 +243,6 @@ export const publications: Publication[] = [
   },
   {
     id: "c13",
-    href: "/publications/c13",
     title:
       "From FastText to GPT-4o and DeepSeek: Architecture-aware benchmarking for multimodal and scientific reasoning",
     authors: "A. Nandi, S. Banerjee, P. Ghosh, S. Dutta, and S. Mandal",
@@ -277,7 +255,6 @@ export const publications: Publication[] = [
   },
   {
     id: "c14",
-    href: "/publications/c14",
     title:
       "Knowledge-guided nested deep learning framework for explainable embryo viability assessment in assisted reproductive technologies",
     authors: "A. Nandi, S. Banerjee, A. Giri, Y. K. Giri, S. Dutta, and A. Ghosh",
@@ -290,7 +267,6 @@ export const publications: Publication[] = [
   },
   {
     id: "c15",
-    href: "/publications/c15",
     title:
       "Revolutionizing e-commerce using MiST and AI-driven cloud networking frameworks",
     authors: "A. Nandi, U. Ghosh, S. Mandal, S. Dutta, A. K. Das, and A. Ghosh",
@@ -302,7 +278,6 @@ export const publications: Publication[] = [
   },
   {
     id: "c16",
-    href: "/publications/c16",
     title:
       "Siamese-based deep architecture for face verification and gender detection in adverse weather condition",
     authors: "A. Nandi, T. Mukherjee, P. Dey, Y. Sharma, S. Dutta, and A. K. Das",
@@ -314,7 +289,6 @@ export const publications: Publication[] = [
   },
   {
     id: "c17",
-    href: "/publications/c17",
     title:
       "Social media, polarization, and the erosion of informed voting: The impact of echo chambers on democracy",
     authors: "S. Pan, S. Dutta, S. Samanta, S. Paul, and S. Ghosh",
@@ -328,7 +302,6 @@ export const publications: Publication[] = [
   },
   {
     id: "c18",
-    href: "/publications/c18",
     title:
       "A novel two-phase social network-based consensus mechanism: Opinion dynamics for large-scale group decision-making",
     authors: "S. Dutta, S. Chakraborty, and M. Kule",
@@ -341,7 +314,6 @@ export const publications: Publication[] = [
   },
   {
     id: "c19",
-    href: "/publications/c19",
     title:
       "DForged-Net: Discrimination among original, forged, and AI-generated handwritings",
     authors: "P. K. Samanta, S. Biswas, S. Dutta, and A. Garai",
@@ -354,7 +326,6 @@ export const publications: Publication[] = [
   },
   {
     id: "c20",
-    href: "/publications/c20",
     title: "Influence of opinion formation on polarization in social networks",
     authors: "S. Das, S. Dutta, S. Chakraborty, and S. Biswas",
     type: "conference",
@@ -367,7 +338,6 @@ export const publications: Publication[] = [
   },
   {
     id: "c21",
-    href: "/publications/c21",
     title:
       "A heuristic approach to identify influential node in complex social networks",
     authors: "S. Dutta and S. Chakraborty",
@@ -381,7 +351,6 @@ export const publications: Publication[] = [
   },
   {
     id: "c22",
-    href: "/publications/c22",
     title: "Stance classification on FIFA World Cup using Twitter data",
     authors: "A. Asrar, S. Das, and S. Dutta",
     type: "conference",
@@ -394,7 +363,6 @@ export const publications: Publication[] = [
   },
   {
     id: "c23",
-    href: "/publications/c23",
     title:
       "A supervised learning algorithm for disease prediction using complex network and machine learning",
     authors: "S. Dutta, N. Singh, S. Das, and S. Chakraborty",
@@ -410,7 +378,6 @@ export const publications: Publication[] = [
   // ── Books and Chapters (2) ────────────────────────────────────────────
   {
     id: "b1",
-    href: "/publications/b1",
     title:
       "Micro intelligent system technology for adaptive firewall defense using reinforcement learning",
     authors: "A. Nandi, U. Ghosh, S. Mandal, S. Dutta, A. K. Das, and A. Ghosh",
@@ -422,7 +389,6 @@ export const publications: Publication[] = [
   },
   {
     id: "b2",
-    href: "/publications/b2",
     title:
       "From black-box to glass-box: Explainable semantic segmentation of coronary arteries in low-contrast angiograms using hybrid-loss U-Net++ and Grad-CAM attribution",
     authors: "A. Nandi, A. Singh, A. Shrestha, A. Ghosh, S. Dutta, and S. Mandal",

@@ -5,14 +5,21 @@ import { ArrowRight } from "lucide-react";
 import { motion, useInView } from "framer-motion";
 import { useRef } from "react";
 import { researchProjects } from "@/data/projects";
+import { CircuitWide } from "@/components/scientific/CircuitDiagram";
+import { MathScatterWide } from "@/components/scientific/MathAnnotations";
 
 export function ProjectsShowcase() {
   const ref = useRef<HTMLElement>(null);
   const inView = useInView(ref, { once: true, margin: "-60px" });
 
   return (
-    <section ref={ref} className="w-full border-b border-border py-24 lg:py-32">
-      <div className="page-shell">
+    <section ref={ref} className="relative w-full border-b border-border py-24 lg:py-32 overflow-hidden">
+      {/* Background decorations */}
+      <div className="pointer-events-none absolute inset-0 z-0">
+        <MathScatterWide className="absolute inset-0 h-full w-full" />
+        <CircuitWide className="absolute bottom-0 left-0 h-56 w-full opacity-80" />
+      </div>
+      <div className="page-shell relative z-10">
         <div className="mb-14 flex flex-col gap-5 lg:flex-row lg:items-end lg:justify-between">
           <div>
             <motion.p

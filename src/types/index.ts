@@ -26,8 +26,6 @@ export interface Publication {
   pages?: string;
   volume?: string;
   isbn?: string;
-  /** Canonical internal URL for the detail page */
-  href: string;
 }
 
 export interface ResearchArea {
@@ -49,7 +47,7 @@ export interface ResearchArea {
     | "scan-eye"
     | "share-2";
   /** Canonical internal URL */
-  href: string;
+  href?: string;
 }
 
 export interface ResearchProject {

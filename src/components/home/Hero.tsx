@@ -12,23 +12,23 @@ export function Hero() {
       <div className="container-page grid items-center gap-12 py-14 md:py-20 lg:grid-cols-[1.2fr_0.8fr] lg:gap-16">
         <FadeIn>
           <p className="label-eyebrow">{profile.introLabel}</p>
-          <h1 className="mt-4 text-4xl md:text-[3.25rem] md:leading-[1.15]">
+          <h1 className="mt-4 whitespace-nowrap text-[1.65rem] leading-[1.15] sm:text-3xl md:text-[3.25rem]">
             Dr. Sangita Dutta
           </h1>
-          <p className="mt-5 text-[0.95rem] leading-relaxed text-foreground">
+          <p className="mt-5 text-[0.82rem] leading-relaxed text-foreground sm:text-[0.95rem]">
             {profile.designation}
             <br />
             {profile.department}
             <br />
             {profile.institution}
           </p>
-          <p className="mt-6 max-w-xl text-[0.95rem] leading-relaxed text-muted">
+          <p className="mt-6 max-w-xl text-[0.82rem] leading-relaxed text-muted sm:text-[0.95rem]">
             {profile.intro}
           </p>
 
           <div className="mt-8 flex flex-wrap items-center gap-3">
             <Link
-              href="/research"
+              href="/publications"
               className="inline-flex h-10 items-center bg-primary px-5 text-sm font-medium text-white transition-colors hover:bg-primary-dark"
             >
               Explore Research

@@ -1,18 +1,23 @@
 "use client";
 
-import Link from "next/link";
-import { ArrowRight } from "lucide-react";
 import { motion, useInView } from "framer-motion";
 import { useRef } from "react";
 import { researchAreas } from "@/data/research";
+import { CircuitWide } from "@/components/scientific/CircuitDiagram";
+import { MathScatterWide } from "@/components/scientific/MathAnnotations";
 
 export function ResearchDomains() {
   const ref = useRef<HTMLElement>(null);
   const inView = useInView(ref, { once: true, margin: "-60px" });
 
   return (
-    <section ref={ref} className="w-full border-b border-border py-24 lg:py-32">
-      <div className="page-shell">
+    <section ref={ref} className="relative w-full border-b border-border py-24 lg:py-32 overflow-hidden">
+      {/* Background decorations */}
+      <div className="pointer-events-none absolute inset-0 z-0">
+        <CircuitWide className="absolute inset-0 h-full w-full" />
+        <MathScatterWide className="absolute inset-0 h-full w-full" />
+      </div>
+      <div className="page-shell relative z-10">
         <div className="grid grid-cols-1 gap-12 lg:grid-cols-[38fr_62fr]">
           {/* Left sticky heading */}
           <div className="lg:sticky lg:top-24 lg:self-start">
@@ -57,10 +62,7 @@ export function ResearchDomains() {
                   animate={inView ? { opacity: 1, x: 0 } : {}}
                   transition={{ duration: 0.42, delay: 0.08 + i * 0.045 }}
                 >
-                  <Link
-                    href={`/research/${area.slug}`}
-                    className="group flex gap-6 border-t border-grid py-5 transition-colors hover:bg-surface"
-                  >
+                  <div className="flex gap-6 border-t border-grid py-5">
                     <span
                       style={{ fontFamily: "var(--font-plex-mono)" }}
                       className="w-10 shrink-0 text-[0.7rem] text-bronze opacity-80 pt-1"
@@ -68,15 +70,14 @@ export function ResearchDomains() {
                       {String(i + 1).padStart(2, "0")}
                     </span>
                     <div className="flex-1 min-w-0">
-                      <h3 className="font-sans text-[1.02rem] font-semibold text-deep-navy group-hover:text-navy transition-colors">
+                      <h3 className="font-sans text-[1.02rem] font-semibold text-deep-navy">
                         {area.title}
                       </h3>
                       <p className="mt-1.5 text-[0.9rem] leading-relaxed text-muted">
                         {area.summary}
                       </p>
                     </div>
-                    <ArrowRight className="size-4 shrink-0 mt-1 text-muted opacity-0 group-hover:opacity-100 transition-opacity" />
-                  </Link>
+                  </div>
                 </motion.li>
               ))}
               <li className="border-t border-grid" />
