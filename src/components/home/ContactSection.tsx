@@ -94,7 +94,7 @@ export function ContactSection() {
                   label: siteConfig.institution.name,
                 },
                 {
-                  icon: <LinkedInIcon className="size-4 shrink-0" style={{ color: "#a77b43" } as React.CSSProperties} />,
+                  icon: <LinkedInIcon className="size-4 shrink-0" style={{ color: "#a77b43" }} />,
                   href: siteConfig.linkedin.url,
                   label: `LinkedIn — ${siteConfig.linkedin.label}`,
                   external: true,
