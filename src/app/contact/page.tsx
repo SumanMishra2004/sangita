@@ -40,15 +40,7 @@ export default function ContactPage() {
                       </a>
                     ),
                   },
-                  {
-                    icon: <Phone className="size-5 shrink-0 text-navy" />,
-                    label: "Phone",
-                    content: (
-                      <a href={`tel:${siteConfig.phone}`} className="link-inline">
-                        {siteConfig.phoneDisplay}
-                      </a>
-                    ),
-                  },
+                 
                   {
                     icon: <MapPin className="size-5 shrink-0 text-navy" />,
                     label: "Institution",

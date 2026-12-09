@@ -83,11 +83,7 @@ export function ContactSection() {
                   href: `mailto:${siteConfig.email}`,
                   label: siteConfig.email,
                 },
-                {
-                  icon: <Phone className="size-4 shrink-0" style={{ color: "#a77b43" }} />,
-                  href: `tel:${siteConfig.phone}`,
-                  label: siteConfig.phoneDisplay,
-                },
+               
                 {
                   icon: <MapPin className="size-4 shrink-0" style={{ color: "#a77b43" }} />,
                   href: undefined,

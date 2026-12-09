@@ -9,7 +9,7 @@ export const siteConfig = {
   url: SITE_URL,
   email: "duttasangita72@gmail.com",
   phone: "+918609564408",
-  phoneDisplay: "+91 86095 64408",
+
   linkedin: {
     label: "Dr. Sangita Dutta",
     url: "https://www.linkedin.com/in/dr-sangita-dutta-509b201a4/",
